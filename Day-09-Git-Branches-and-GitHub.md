@@ -1,287 +1,198 @@
-# DAY 09 – GIT BRANCHES & GITHUB
 
-## 1. What Is a Branch?
+# DAY 09 – GIT BRANCHES AND GITHUB
 
-A branch is an independent line of development in Git.
+## 1. Git Show
 
-Developers use branches to work on different features without directly changing the main branch.
+`git show` is used to display the files and changes attached to a particular commit.
 
-### Important Points
-
-- Branches help developers work independently.
-- Multiple developers can work on different branches.
-- Changes can be merged into another branch.
-- The default branch is commonly named `main` or `master`.
-
-## 2. Branch Commands
-
-| Command | Purpose |
-|---|---|
-| `git branch` | List local branches |
-| `git branch movies` | Create a new branch |
-| `git checkout movies` | Switch to a branch |
-| `git checkout -b dth` | Create and switch to a branch |
-| `git branch -m old new` | Rename a branch |
-| `git branch -D recharge` | Force-delete a local branch |
-
-### Modern Branch Commands
-
+**Commands:**
 ```bash
-git switch movies
-git switch -c dth
+git log --oneline
+git show commit_id
 ```
 
-## 3. Working with Branches
+- `git log --oneline` – Displays commit history in a short format.
+- `git show commit_id` – Displays details of a specific commit.
 
-### Create a Branch
+## 2. Git Branches
 
+**What is a Branch?**
+
+A branch is an individual line of development.
+
+- Developers write code on branches.
+- Initially, branches are created in Git.
+- After writing source code in Git, we push it to GitHub.
+- The default branch in the class example is Master.
+- Note: When we make the initial commit, the default branch is created.
+
+**Workflow:**
+
+```text
+Developer
+   |
+   v
+Git (Movies Branch)
+   |
+   v
+Write Code
+   |
+   v
+GitHub
+```
+
+## 3. Git Branch Commands
+
+| Command | Description |
+|---|---|
+| `git branch` | To list the branches. |
+| `git branch movies` | To create a branch named movies. |
+| `git checkout movies` | To switch between branches. |
+| `git checkout -b dth` | To create and switch to the dth branch at the same time. |
+| `git branch -m old new` | To rename a branch. |
+| `git branch -D recharge` | To delete a branch forcefully. |
+
+**Note:** To recover a deleted branch, we need to know the commit from which it should be recreated.
+
+## 4. Git Pull
+
+Git pull is used to get changes from GitHub into the local Git repository and integrate them into the current branch.
+
+**Commands:**
+```bash
+git pull origin recharge
+git checkout recharge
+```
+
+## 5. Branch Process – Practical
+
+**Step 1: Create a branch**
 ```bash
 git branch movies
 ```
 
-### Switch to a Branch
-
+**Step 2: Switch to the branch**
 ```bash
 git checkout movies
 ```
 
-### Create and Switch to a Branch
-
+**Step 3: Create five files**
 ```bash
-git checkout -b dth
+touch movies{1..5}
 ```
 
-### Check Branches
-
+**Step 4: Add files to the staging area**
 ```bash
-git branch
+git add movies*
 ```
 
-### Rename a Branch
-
+**Step 5: Commit the files**
 ```bash
-git branch -m oldname newname
+git commit -m "dev-1" movies*
 ```
 
-### Delete a Branch
+## 6. Push the Code to GitHub
 
-```bash
-git branch -D recharge
-```
+**Step 1:** Create a repository on GitHub.
 
-## 4. What Is GitHub?
-
-GitHub is a cloud-based platform used to host Git repositories and collaborate with other developers.
-
-### Uses of GitHub
-
-- Store project code online.
-- Share code with other developers.
-- Collaborate on projects.
-- Track changes.
-- Manage project versions.
-
-## 5. Difference Between Git and GitHub
-
-| Git | GitHub |
-|---|---|
-| Version control tool | Repository hosting platform |
-| Works locally | Works online |
-| Tracks code changes | Hosts and shares Git repositories |
-| Open-source software | Online service |
-
-## 6. What Is a Remote Repository?
-
-A remote repository is a repository hosted on a remote server or platform such as GitHub.
-
-### Add Remote Repository
+**Step 2:** Connect the local repository to the GitHub remote repository.
 
 ```bash
 git remote add origin https://github.com/USERNAME/REPOSITORY.git
 ```
 
-### Check Remote Repository
+**Push:** Push is used to send local commits from Git to GitHub.
 
-```bash
-git remote -v
-```
+- Local repository: `.git`
+- Remote repository: GitHub repository (`paytm.git` in the class example).
 
-### Remove Remote Repository
-
-```bash
-git remote remove origin
-```
-
-## 7. What Is Git Push?
-
-Git push is used to send local commits to a remote repository.
-
-### Syntax
-
-```bash
-git push origin branch_name
-```
-
-### Example
-
+**Command:**
 ```bash
 git push origin movies
 ```
 
-- `git push` – Sends local commits.
-- `origin` – Remote repository name.
-- `movies` – Branch name.
+During authentication, GitHub may ask for a username and token when using HTTPS.
 
-## 8. What Is Personal Access Token (PAT)?
+## 7. GitHub Personal Access Token (PAT) Generation
 
-PAT stands for Personal Access Token.
+**What is a Personal Access Token?**
 
-It is used to authenticate Git operations over HTTPS when a token is required.
+A Personal Access Token (PAT) is used for authentication when performing Git operations over HTTPS.
 
-### Important Points
+**Steps to Generate a Token:**
 
-- It is used for authentication.
-- It can have specific permissions.
-- It should be kept secret.
-- Never upload a token to GitHub or share it with others.
+1. Open your GitHub account.
+2. Go to **Settings**.
+3. Select **Developer settings**.
+4. Select **Personal access tokens**.
+5. Select **Tokens (classic)**.
+6. Click **Generate new token**.
+7. Select **Generate new token (classic)**.
+8. Enter a token name, for example: `abcd`.
+9. Select the required permissions (the class notes mention six options).
+10. Click **Generate token**.
+11. Copy and save the generated token securely.
 
-## 9. What Is Git Pull?
+**Important Note:**
+- The generated token is visible only once.
+- Copy and store it securely.
+- Never share your token with anyone.
+- Never upload the token to GitHub.
 
-Git pull downloads changes from a remote repository and integrates them into the current local branch.
+## 8. Interview Questions and Answers
 
-### Syntax
+**Q1. What is Git Show?**
 
-```bash
-git pull origin branch_name
-```
+Ans. Git show is used to display the details and changes of a particular commit.
 
-### Example
+**Q2. What is a Git branch?**
 
-```bash
-git pull origin recharge
-```
+Ans. A branch is an individual line of development.
 
-## 10. What Is Git Clone?
+**Q3. Why do developers use branches?**
 
-Git clone creates a local copy of a remote repository.
+Ans. Developers use branches to work on code independently.
 
-### Syntax
+**Q4. What is the default branch?**
 
-```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-```
+Ans. In our class example, the default branch is Master.
 
-## 11. Complete GitHub Workflow
+**Q5. Which command is used to list branches?**
 
-```text
-Create Local Repository
-         |
-         v
-Create Branch
-         |
-         v
-Create or Modify Files
-         |
-         v
-git add
-         |
-         v
-git commit
-         |
-         v
-Add Remote Repository
-         |
-         v
-git push
-         |
-         v
-GitHub Repository
-```
+Ans. `git branch`
 
-## 12. Important Commands – Quick Reference
+**Q6. Which command is used to create a branch?**
 
-| Command | Purpose |
-|---|---|
-| `git branch` | List branches |
-| `git branch movies` | Create branch |
-| `git checkout movies` | Switch branch |
-| `git checkout -b dth` | Create and switch branch |
-| `git branch -m old new` | Rename branch |
-| `git branch -D recharge` | Delete branch forcefully |
-| `git remote add origin URL` | Add remote |
-| `git remote -v` | View remote URLs |
-| `git push origin movies` | Push commits |
-| `git pull origin movies` | Pull and integrate changes |
-| `git clone URL` | Clone repository |
+Ans. `git branch branch_name`
 
-## 13. Interview Questions and Answers
+**Q7. Which command is used to switch branches?**
 
-**Q1. What is a branch in Git?**
+Ans. `git checkout branch_name`
 
-Ans: A branch is an independent line of development used to work on different features.
+**Q8. Which command creates and switches to a branch?**
 
-**Q2. Why do we use branches?**
+Ans. `git checkout -b branch_name`
 
-Ans: Branches allow developers to work on different features without directly changing the main branch.
+**Q9. Which command is used to rename a branch?**
 
-**Q3. What is the default branch in Git?**
+Ans. `git branch -m old_name new_name`
 
-Ans: The default branch is commonly named `main` or `master`.
+**Q10. Which command is used to delete a branch forcefully?**
 
-**Q4. How do you create a branch?**
+Ans. `git branch -D branch_name`
 
-Ans: Use `git branch branch_name`.
+**Q11. What is Git Pull?**
 
-**Q5. How do you switch to another branch?**
+Ans. Git pull downloads changes from a remote repository and integrates them into the current branch.
 
-Ans: Use `git checkout branch_name` or `git switch branch_name`.
+**Q12. What is Git Push?**
 
-**Q6. What is GitHub?**
+Ans. Git push sends local commits to a remote repository.
 
-Ans: GitHub is a cloud-based platform used to host Git repositories and collaborate.
+**Q13. What is a Personal Access Token?**
 
-**Q7. What is the difference between Git and GitHub?**
+Ans. A PAT is used to authenticate Git operations over HTTPS.
 
-Ans: Git is a version control tool, whereas GitHub is a platform for hosting and sharing Git repositories.
+**Q14. How many times can we view a newly generated classic token?**
 
-**Q8. What is a remote repository?**
-
-Ans: A remote repository is a repository hosted on a remote server or platform.
-
-**Q9. What is origin?**
-
-Ans: Origin is the commonly used default name for a remote repository.
-
-**Q10. What is git push?**
-
-Ans: It sends local commits to a remote repository.
-
-**Q11. What is git pull?**
-
-Ans: It downloads remote changes and integrates them into the current branch.
-
-**Q12. What is git clone?**
-
-Ans: It creates a local copy of a remote repository.
-
-**Q13. What is PAT?**
-
-Ans: PAT stands for Personal Access Token. It is used for authentication.
-
-## DAY 09 – SUMMARY
-
-Topics Covered:
-
-1. Git Branches
-2. Branch Creation
-3. Branch Switching
-4. Branch Renaming and Deletion
-5. Introduction to GitHub
-6. Git vs GitHub
-7. Remote Repository
-8. Git Push
-9. Personal Access Token
-10. Git Pull
-11. Git Clone
-
-**End of Day 09**
+Ans. The complete token is displayed only once when it is generated.
